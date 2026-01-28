@@ -1,0 +1,33 @@
+name: Vaatwasser Notificatie
+
+on:
+  # Draai elke dag om 19:00 CET (18:00 UTC in winter, 17:00 UTC in zomer)
+  # We gebruiken 18:00 UTC wat overeenkomt met 19:00 CET
+  schedule:
+    - cron: '0 18 * * *'
+
+  # Handmatig triggeren voor testen
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run notification script
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python cheapest_hours.py
