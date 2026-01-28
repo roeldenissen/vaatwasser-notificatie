@@ -1,10 +1,10 @@
 name: Vaatwasser Notificatie
 
 on:
-  # Draai elke dag om 19:00 CET (18:00 UTC in winter, 17:00 UTC in zomer)
-  # We gebruiken 18:00 UTC wat overeenkomt met 19:00 CET
+  # Draai elke dag om 18:00 CET (17:00 UTC in winter, 16:00 UTC in zomer)
+  # We gebruiken 17:00 UTC wat overeenkomt met 18:00 CET
   schedule:
-    - cron: '0 18 * * *'
+    - cron: '0 17 * * *'
 
   # Handmatig triggeren voor testen
   workflow_dispatch:
