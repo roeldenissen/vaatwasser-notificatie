@@ -1,10 +1,14 @@
 name: Vaatwasser Notificatie
 
 on:
-  # Draai elke dag om 18:00 CET (17:00 UTC in winter, 16:00 UTC in zomer)
-  # We gebruiken 17:00 UTC wat overeenkomt met 18:00 CET
+  # Draai elke dag om 19:00 lokale tijd (Amsterdam)
+  # Twee triggers nodig omdat GitHub Actions geen tijdzones ondersteunt:
+  # - 17:00 UTC = 19:00 CEST (zomertijd)
+  # - 18:00 UTC = 19:00 CET  (wintertijd)
+  # Het Python script checkt of het lokaal 19:00 is en skipt anders
   schedule:
     - cron: '0 17 * * *'
+    - cron: '0 18 * * *'
 
   # Handmatig triggeren voor testen
   workflow_dispatch:

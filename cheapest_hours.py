@@ -232,7 +232,14 @@ Stel je vaatwasser in op {start_time.strftime('%H:%M')}!"""
 
 def main():
     """Hoofdfunctie"""
-    print(f"Start: {datetime.now(TIMEZONE).strftime('%Y-%m-%d %H:%M:%S')}")
+    now = datetime.now(TIMEZONE)
+    print(f"Start: {now.strftime('%Y-%m-%d %H:%M:%S')}")
+
+    # Check of het lokaal 19:00 is (workflow draait op twee UTC-tijden voor zomer/wintertijd)
+    if os.environ.get("GITHUB_ACTIONS") and now.hour != 19:
+        print(f"Overgeslagen: lokale tijd is {now.hour}:00, niet 19:00")
+        sys.exit(0)
+
     print("-" * 50)
 
     # 1. Haal prijzen op
